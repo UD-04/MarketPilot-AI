@@ -1,0 +1,67 @@
+/* =============================================================================
+ * MarketPilot AI — Shared utilities & layer primitives
+ * ========================================================================== */
+
+@layer utilities {
+  /* Z-index scale bindings ------------------------------------------------- */
+  .z-header {
+    z-index: var(--z-header);
+  }
+  .z-drawer {
+    z-index: var(--z-drawer);
+  }
+  .z-overlay {
+    z-index: var(--z-overlay);
+  }
+  .z-modal {
+    z-index: var(--z-modal);
+  }
+  .z-popover-layer {
+    z-index: var(--z-popover);
+  }
+  .z-toast {
+    z-index: var(--z-toast);
+  }
+  .z-tooltip-layer {
+    z-index: var(--z-tooltip);
+  }
+  .z-command {
+    z-index: var(--z-command);
+  }
+
+  /* Accessibility ---------------------------------------------------------- */
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* Surfaces --------------------------------------------------------------- */
+  .surface-panel {
+    @apply rounded-xl border border-border bg-card text-card-foreground shadow-sm;
+  }
+
+  .gradient-brand {
+    background-image: linear-gradient(
+      135deg,
+      var(--color-brand-600) 0%,
+      var(--color-brand-500) 45%,
+      var(--color-aurora-500) 100%
+    );
+  }
+
+  .text-gradient-brand {
+    background-image: linear-gradient(
+      135deg,
+      var(--color-brand-600) 0%,
+      var(--color-brand-500) 45%,
+      var(--color-aurora-500) 100%
+    );
+    @apply bg-clip-text text-transparent;
+  }
+
+  .grid-backdrop {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+  }
+}

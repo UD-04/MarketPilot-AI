@@ -1,0 +1,70 @@
+/* =============================================================================
+ * MarketPilot AI — Typography System
+ * -----------------------------------------------------------------------------
+ * Semantic type classes consumed through the <Text> / heading primitives.
+ * Never restyle headings ad-hoc; extend this file instead.
+ * ========================================================================== */
+
+@layer components {
+  /* Display ---------------------------------------------------------------- */
+  .type-display-lg {
+    @apply font-sans text-display-lg font-bold tracking-tight text-balance;
+  }
+  .type-display-md {
+    @apply font-sans text-display-md font-bold tracking-tight text-balance;
+  }
+  .type-display-sm {
+    @apply font-sans text-display-sm font-semibold tracking-tight text-balance;
+  }
+
+  /* Headings --------------------------------------------------------------- */
+  .type-h1 {
+    @apply font-sans text-3xl leading-tight font-semibold tracking-tight sm:text-4xl;
+  }
+  .type-h2 {
+    @apply font-sans text-2xl leading-tight font-semibold tracking-tight sm:text-3xl;
+  }
+  .type-h3 {
+    @apply font-sans text-xl leading-snug font-semibold tracking-tight sm:text-2xl;
+  }
+  .type-h4 {
+    @apply font-sans text-lg leading-snug font-semibold sm:text-xl;
+  }
+  .type-h5 {
+    @apply font-sans text-base leading-snug font-semibold sm:text-lg;
+  }
+  .type-h6 {
+    @apply font-sans text-sm leading-snug font-semibold sm:text-base;
+  }
+
+  /* Body ------------------------------------------------------------------- */
+  .type-lead {
+    @apply font-sans text-lg leading-relaxed text-pretty sm:text-xl;
+  }
+  .type-body-lg {
+    @apply font-sans text-base leading-relaxed text-pretty sm:text-lg;
+  }
+  .type-body {
+    @apply font-sans text-base leading-relaxed text-pretty;
+  }
+  .type-body-sm {
+    @apply font-sans text-sm leading-relaxed text-pretty;
+  }
+
+  /* Support ---------------------------------------------------------------- */
+  .type-label {
+    @apply font-sans text-sm leading-none font-medium;
+  }
+  .type-caption {
+    @apply font-sans text-xs leading-normal text-muted-foreground;
+  }
+  .type-overline {
+    @apply font-sans text-2xs font-semibold tracking-[0.14em] uppercase;
+  }
+  .type-button {
+    @apply font-sans text-sm leading-none font-medium tracking-[-0.005em];
+  }
+  .type-code {
+    @apply rounded-sm bg-muted px-[0.35em] py-[0.15em] font-mono text-[0.875em] text-foreground;
+  }
+}

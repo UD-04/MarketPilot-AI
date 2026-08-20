@@ -1,0 +1,101 @@
+/* =============================================================================
+ * MarketPilot AI — Global stylesheet entrypoint
+ * -----------------------------------------------------------------------------
+ * Load order is significant:
+ *   tailwindcss → animation lib → tokens → typography → utilities → base reset
+ * ========================================================================== */
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './tokens.css';
+@import './typography.css';
+@import './utilities.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    /* Smooth colour-scheme transition without animating layout */
+    transition:
+      background-color var(--duration-normal) var(--ease-out-quart),
+      color var(--duration-normal) var(--ease-out-quart);
+    text-rendering: optimizeLegibility;
+    min-height: 100dvh;
+    /* Mobile-first guarantee: never allow horizontal scroll */
+    overflow-x: hidden;
+  }
+
+  /* Visible, consistent focus for every interactive element */
+  :focus-visible {
+    @apply rounded-sm ring-2 ring-ring/60 ring-offset-2 ring-offset-background outline-none;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+
+  /* Form controls inherit typography by default */
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* Scrollbars ------------------------------------------------------------- */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 0.625rem;
+    height: 0.625rem;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full border-2 border-solid border-transparent bg-border-strong bg-clip-content;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50 bg-clip-content;
+  }
+}
+
+/* Respect the user's motion preference across the whole product */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Prevent theme flash from flipping colours mid-hydration */
+.theme-transition-suspended,
+.theme-transition-suspended * {
+  transition: none !important;
+}

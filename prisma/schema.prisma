@@ -1,0 +1,13 @@
+// This file is auto-referenced by Prisma tooling.
+// Phase 0A.1 intentionally defines NO models — only the datasource and
+// generator wiring, so future phases can add schemas without restructuring.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_DATABASE_URL")
+}

@@ -1,0 +1,17 @@
+{
+  "name": "MarketPilot AI",
+  "short_name": "MarketPilot",
+  "description": "Your AI-Powered Marketing Command Center",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#6d3fe0",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
